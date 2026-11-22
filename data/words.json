@@ -1,7 +1,7 @@
 {
   "name": "KeepGoing 単語帳",
   "source": "https://github.com/Cee-stars/KeepGoing/blob/main/data/words.js",
-  "count": 31,
+  "count": 32,
   "updated": "2026-11-22",
   "words": [
     {
@@ -868,6 +868,34 @@
           ],
           "jaMark": [
             "普通はするものなのに"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "term": "but you could just get it",
+      "ipa": "/bət juː kʊd dʒʌst ˈɡɛt ɪt/",
+      "meaning": "でも〜すればいいじゃん（軽い提案）",
+      "examples": [
+        {
+          "en": "I forgot my shopping bag, but you could just get one at the register.",
+          "ja": "エコバッグ忘れた。でもレジで買えばいいだけだよ。",
+          "enMark": [
+            "but you could just get one"
+          ],
+          "jaMark": [
+            "買えばいいだけだよ"
+          ]
+        },
+        {
+          "en": "You’re waiting for a sale, but you could just get it now if you need it.",
+          "ja": "セールを待ってるけど、必要なら今買っちゃえばいいのに。",
+          "enMark": [
+            "but you could just get it"
+          ],
+          "jaMark": [
+            "買っちゃえばいいのに"
           ]
         }
       ]

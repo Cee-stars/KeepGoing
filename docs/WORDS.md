@@ -1,4 +1,4 @@
-# KeepGoing 単語一覧（31語）
+# KeepGoing 単語一覧（32語）
 
 **このファイルは自動生成です。直接編集しないでください。**
 元データは `data/words.js`、作り直すには `node tools/export-words.js`。
@@ -40,6 +40,7 @@
 | 29 | estimated to be | `/ˈɛstɪmeɪtɪd tə ˈbi/` | 〜だと推定される（後置修飾） |
 | 30 | estimated to cost | `/ˈɛstɪmeɪtɪd tə ˈkɔːst/` | 〜の費用がかかると推定される（後置修飾） |
 | 31 | which is normally what you would do | `/wɪtʃ ɪz ˈnɔːrməli wʌt juː wʊd ˈduː/` | （前の内容を受けて）それは普通ならそうすることだ |
+| 32 | but you could just get it | `/bət juː kʊd dʒʌst ˈɡɛt ɪt/` | でも〜すればいいじゃん（軽い提案） |
 
 ## 例文つき
 
@@ -352,3 +353,13 @@
    手順を変える前に上司に確認した。普通はそうするよね。
 2. He didn’t warm up before running, which is normally what you would do.
    彼は走る前にウォームアップしなかった。普通はするものなのに。
+
+### 32. but you could just get it
+
+- 発音: `/bət juː kʊd dʒʌst ˈɡɛt ɪt/`
+- 意味: でも〜すればいいじゃん（軽い提案）
+
+1. I forgot my shopping bag, but you could just get one at the register.
+   エコバッグ忘れた。でもレジで買えばいいだけだよ。
+2. You’re waiting for a sale, but you could just get it now if you need it.
+   セールを待ってるけど、必要なら今買っちゃえばいいのに。

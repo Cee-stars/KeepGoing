@@ -1,5 +1,5 @@
 /* =============================================================
-   KeepGoing — 単語データ（31語：2つの文の単語とチャンク＋構文）
+   KeepGoing — 単語データ（32語：2つの文の単語とチャンク＋構文）
    形式は docs/CONTRACT.md の「データ形式」に厳密に従う。
    enMark / jaMark は en / ja に実際に含まれる文字列のみを書く。
    ============================================================= */
@@ -632,6 +632,28 @@ window.WORDS = [
         ja: "彼は走る前にウォームアップしなかった。普通はするものなのに。",
         enMark: ["which is normally what you would do"],
         jaMark: ["普通はするものなのに"]
+      }
+    ]
+  },
+
+  /* ---- 構文：but you could just get it -------------------------------- */
+  {
+    id: 32,
+    term: "but you could just get it",
+    ipa: "/bət juː kʊd dʒʌst ˈɡɛt ɪt/",
+    meaning: "でも〜すればいいじゃん（軽い提案）",
+    examples: [
+      {
+        en: "I forgot my shopping bag, but you could just get one at the register.",
+        ja: "エコバッグ忘れた。でもレジで買えばいいだけだよ。",
+        enMark: ["but you could just get one"],
+        jaMark: ["買えばいいだけだよ"]
+      },
+      {
+        en: "You’re waiting for a sale, but you could just get it now if you need it.",
+        ja: "セールを待ってるけど、必要なら今買っちゃえばいいのに。",
+        enMark: ["but you could just get it"],
+        jaMark: ["買っちゃえばいいのに"]
       }
     ]
   }

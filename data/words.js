@@ -1,5 +1,5 @@
 /* =============================================================
-   KeepGoing — 単語データ（32語：2つの文の単語とチャンク＋構文）
+   KeepGoing — 単語データ（36語：2つの文の単語とチャンク＋構文・会話表現）
    形式は docs/CONTRACT.md の「データ形式」に厳密に従う。
    enMark / jaMark は en / ja に実際に含まれる文字列のみを書く。
    ============================================================= */
@@ -654,6 +654,93 @@ window.WORDS = [
         ja: "セールを待ってるけど、必要なら今買っちゃえばいいのに。",
         enMark: ["but you could just get it"],
         jaMark: ["買っちゃえばいいのに"]
+      }
+    ]
+  },
+
+  /* ---- 会話の流れ ------------------------------------------------------
+     If you see something you like, what you do is you go up to them
+     and you ask them like, "…"
+     （気に入ったものを見つけたら、その人のところへ行って「…」って聞けばいい）
+     33 → 34 → 35 → 36 の順に並べてある。
+     -------------------------------------------------------------------- */
+  {
+    id: 33,
+    term: "If you see something you like",
+    ipa: "/ɪf juː ˈsiː ˈsʌmθɪŋ juː ˈlaɪk/",
+    meaning: "気に入ったものがあったら",
+    examples: [
+      {
+        en: "If you see something you like, just let me know.",
+        ja: "気に入ったものがあったら教えてね。",
+        enMark: ["If you see something you like"],
+        jaMark: ["気に入ったものがあったら"]
+      },
+      {
+        en: "If you see something you like at the gym, you can ask the staff about it.",
+        ja: "ジムで気になるものがあったら、スタッフに聞けばいいよ。",
+        enMark: ["If you see something you like"],
+        jaMark: ["気になるものがあったら"]
+      }
+    ]
+  },
+  {
+    id: 34,
+    term: "what you do is",
+    ipa: "/ˈwʌt juː ˈduː ɪz/",
+    meaning: "どうするかっていうと、やり方はこう",
+    examples: [
+      {
+        en: "If you get lost, what you do is you call the shop.",
+        ja: "道に迷ったら、どうするかっていうと、お店に電話するんだよ。",
+        enMark: ["what you do is"],
+        jaMark: ["どうするかっていうと"]
+      },
+      {
+        en: "When the wire is too long, what you do is you cut it and bend it.",
+        ja: "ワイヤーが長すぎるときは、切って曲げればいいんだよ。",
+        enMark: ["what you do is"],
+        jaMark: ["切って曲げればいいんだよ"]
+      }
+    ]
+  },
+  {
+    id: 35,
+    term: "you go up to them",
+    ipa: "/juː ˌɡoʊ ˈʌp tə ðəm/",
+    meaning: "その人のところまで行く、歩み寄る",
+    examples: [
+      {
+        en: "If you want to talk to the trainer, you go up to them after class.",
+        ja: "トレーナーと話したいなら、レッスンのあとで声をかけに行けばいい。",
+        enMark: ["you go up to them"],
+        jaMark: ["声をかけに行けばいい"]
+      },
+      {
+        en: "When you see a staff member, you go up to them and say hello.",
+        ja: "スタッフを見かけたら、近くへ行ってあいさつするんだよ。",
+        enMark: ["you go up to them"],
+        jaMark: ["近くへ行って"]
+      }
+    ]
+  },
+  {
+    id: 36,
+    term: "you ask them like",
+    ipa: "/juː ˈæsk ðəm ˈlaɪk/",
+    meaning: "こんなふうに聞くんだよ（あとにセリフが続く・口語）",
+    examples: [
+      {
+        en: "You ask them like, “Excuse me, where did you get that jacket?”",
+        ja: "「すみません、そのジャケットどこで買いました？」って感じで聞くんだよ。",
+        enMark: ["You ask them like"],
+        jaMark: ["って感じで聞くんだよ"]
+      },
+      {
+        en: "You ask them like, “Do you have this in a bigger size?”",
+        ja: "「これの大きいサイズありますか？」みたいに聞けばいい。",
+        enMark: ["You ask them like"],
+        jaMark: ["みたいに聞けばいい"]
       }
     ]
   }

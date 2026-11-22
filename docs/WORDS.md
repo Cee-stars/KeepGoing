@@ -1,4 +1,4 @@
-# KeepGoing 単語一覧（32語）
+# KeepGoing 単語一覧（36語）
 
 **このファイルは自動生成です。直接編集しないでください。**
 元データは `data/words.js`、作り直すには `node tools/export-words.js`。
@@ -41,6 +41,10 @@
 | 30 | estimated to cost | `/ˈɛstɪmeɪtɪd tə ˈkɔːst/` | 〜の費用がかかると推定される（後置修飾） |
 | 31 | which is normally what you would do | `/wɪtʃ ɪz ˈnɔːrməli wʌt juː wʊd ˈduː/` | （前の内容を受けて）それは普通ならそうすることだ |
 | 32 | but you could just get it | `/bət juː kʊd dʒʌst ˈɡɛt ɪt/` | でも〜すればいいじゃん（軽い提案） |
+| 33 | If you see something you like | `/ɪf juː ˈsiː ˈsʌmθɪŋ juː ˈlaɪk/` | 気に入ったものがあったら |
+| 34 | what you do is | `/ˈwʌt juː ˈduː ɪz/` | どうするかっていうと、やり方はこう |
+| 35 | you go up to them | `/juː ˌɡoʊ ˈʌp tə ðəm/` | その人のところまで行く、歩み寄る |
+| 36 | you ask them like | `/juː ˈæsk ðəm ˈlaɪk/` | こんなふうに聞くんだよ（あとにセリフが続く・口語） |
 
 ## 例文つき
 
@@ -363,3 +367,43 @@
    エコバッグ忘れた。でもレジで買えばいいだけだよ。
 2. You’re waiting for a sale, but you could just get it now if you need it.
    セールを待ってるけど、必要なら今買っちゃえばいいのに。
+
+### 33. If you see something you like
+
+- 発音: `/ɪf juː ˈsiː ˈsʌmθɪŋ juː ˈlaɪk/`
+- 意味: 気に入ったものがあったら
+
+1. If you see something you like, just let me know.
+   気に入ったものがあったら教えてね。
+2. If you see something you like at the gym, you can ask the staff about it.
+   ジムで気になるものがあったら、スタッフに聞けばいいよ。
+
+### 34. what you do is
+
+- 発音: `/ˈwʌt juː ˈduː ɪz/`
+- 意味: どうするかっていうと、やり方はこう
+
+1. If you get lost, what you do is you call the shop.
+   道に迷ったら、どうするかっていうと、お店に電話するんだよ。
+2. When the wire is too long, what you do is you cut it and bend it.
+   ワイヤーが長すぎるときは、切って曲げればいいんだよ。
+
+### 35. you go up to them
+
+- 発音: `/juː ˌɡoʊ ˈʌp tə ðəm/`
+- 意味: その人のところまで行く、歩み寄る
+
+1. If you want to talk to the trainer, you go up to them after class.
+   トレーナーと話したいなら、レッスンのあとで声をかけに行けばいい。
+2. When you see a staff member, you go up to them and say hello.
+   スタッフを見かけたら、近くへ行ってあいさつするんだよ。
+
+### 36. you ask them like
+
+- 発音: `/juː ˈæsk ðəm ˈlaɪk/`
+- 意味: こんなふうに聞くんだよ（あとにセリフが続く・口語）
+
+1. You ask them like, “Excuse me, where did you get that jacket?”
+   「すみません、そのジャケットどこで買いました？」って感じで聞くんだよ。
+2. You ask them like, “Do you have this in a bigger size?”
+   「これの大きいサイズありますか？」みたいに聞けばいい。

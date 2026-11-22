@@ -352,7 +352,3 @@
    手順を変える前に上司に確認した。普通はそうするよね。
 2. He didn’t warm up before running, which is normally what you would do.
    彼は走る前にウォームアップしなかった。普通はするものなのに。
-3. I checked the reviews before buying the watch, which is normally what you would do.
-   時計を買う前にレビューを確認した。普通そうするでしょ。
-4. She called the shop to confirm the reservation, which is normally what you would do.
-   彼女は店に電話して予約を確認した。それが普通のやり方だよね。

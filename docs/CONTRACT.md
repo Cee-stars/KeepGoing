@@ -25,7 +25,7 @@ window.WORDS = [
     term: "better off",                     // 見出し語
     ipa: "/ˈbɛdər ˈɔːf/",                   // 発音記号（IPA、スラッシュ込み）
     meaning: "（〜の）方がいい",              // 日本語訳
-    examples: [                             // 1〜2 本
+    examples: [                             // ちょうど 2 本
       {
         en: "You're better off starting from the beginning than trying to find where you went wrong.",
         ja: "どこで間違ったか探そうとするよりも最初からやった方がいいよ。",

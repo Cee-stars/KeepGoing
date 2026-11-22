@@ -632,18 +632,6 @@ window.WORDS = [
         ja: "彼は走る前にウォームアップしなかった。普通はするものなのに。",
         enMark: ["which is normally what you would do"],
         jaMark: ["普通はするものなのに"]
-      },
-      {
-        en: "I checked the reviews before buying the watch, which is normally what you would do.",
-        ja: "時計を買う前にレビューを確認した。普通そうするでしょ。",
-        enMark: ["which is normally what you would do"],
-        jaMark: ["普通そうするでしょ"]
-      },
-      {
-        en: "She called the shop to confirm the reservation, which is normally what you would do.",
-        ja: "彼女は店に電話して予約を確認した。それが普通のやり方だよね。",
-        enMark: ["which is normally what you would do"],
-        jaMark: ["それが普通のやり方だよね"]
       }
     ]
   }

@@ -78,6 +78,7 @@ function checkExports() {
       count: w.length,
       idsSequential: w.every((x, i) => x.id === i + 1),
       hasFields: w.every(x => x.term && x.ipa && x.meaning && Array.isArray(x.examples) && x.examples.length),
+      twoExamples: w.filter(x => !Array.isArray(x.examples) || x.examples.length !== 2).map(x => x.id),
       markOk,
       first: w[0] ? { term: w[0].term, ipa: w[0].ipa, meaning: w[0].meaning } : null
     };
@@ -87,6 +88,8 @@ function checkExports() {
   ok('単語データがある', N > 0, `count=${N}`);
   ok(`idが1..${N}の連番`, data.idsSequential);
   ok('必須フィールドが揃っている', data.hasFields);
+  ok('例文がちょうど2本ずつ', data.twoExamples.length === 0,
+     data.twoExamples.length ? '2本でない id: ' + data.twoExamples.join(', ') : '');
   ok('ハイライト文字列が例文に実在する', data.markOk);
   ok('1語目が approach', data.first && data.first.term === 'approach',
      JSON.stringify(data.first));

@@ -77,6 +77,8 @@ node tools/export-words.js
 }
 ```
 
+`examples` は **ちょうど 2 本**にしてください（`node tools/check.js` が検査します）。
+
 `enMark` / `jaMark` は **例文に実際に含まれる文字列**にしてください（活用形が変わる場合はその形）。
 追加したら `node tools/check.js` で検証できます（件数の期待値は適宜変更）。
 

@@ -1,5 +1,5 @@
 /* =============================================================
-   KeepGoing — 単語データ（30語：2つの文の単語とチャンク＋構文）
+   KeepGoing — 単語データ（31語：2つの文の単語とチャンク＋構文）
    形式は docs/CONTRACT.md の「データ形式」に厳密に従う。
    enMark / jaMark は en / ja に実際に含まれる文字列のみを書く。
    ============================================================= */
@@ -610,6 +610,40 @@ window.WORDS = [
         ja: "10万円かかると推定される旅行は、私には高すぎる。",
         enMark: ["estimated to cost"],
         jaMark: ["推定される"]
+      }
+    ]
+  },
+
+  /* ---- 構文：which is normally what you would do ---------------------- */
+  {
+    id: 31,
+    term: "which is normally what you would do",
+    ipa: "/wɪtʃ ɪz ˈnɔːrməli wʌt juː wʊd ˈduː/",
+    meaning: "（前の内容を受けて）それは普通ならそうすることだ",
+    examples: [
+      {
+        en: "I asked my supervisor before changing the steps, which is normally what you would do.",
+        ja: "手順を変える前に上司に確認した。普通はそうするよね。",
+        enMark: ["which is normally what you would do"],
+        jaMark: ["普通はそうするよね"]
+      },
+      {
+        en: "He didn’t warm up before running, which is normally what you would do.",
+        ja: "彼は走る前にウォームアップしなかった。普通はするものなのに。",
+        enMark: ["which is normally what you would do"],
+        jaMark: ["普通はするものなのに"]
+      },
+      {
+        en: "I checked the reviews before buying the watch, which is normally what you would do.",
+        ja: "時計を買う前にレビューを確認した。普通そうするでしょ。",
+        enMark: ["which is normally what you would do"],
+        jaMark: ["普通そうするでしょ"]
+      },
+      {
+        en: "She called the shop to confirm the reservation, which is normally what you would do.",
+        ja: "彼女は店に電話して予約を確認した。それが普通のやり方だよね。",
+        enMark: ["which is normally what you would do"],
+        jaMark: ["それが普通のやり方だよね"]
       }
     ]
   }

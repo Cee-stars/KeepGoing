@@ -1,8 +1,8 @@
 {
   "name": "KeepGoing 単語帳",
   "source": "https://github.com/Cee-stars/KeepGoing/blob/main/data/words.js",
-  "count": 30,
-  "updated": "2026-11-21",
+  "count": 31,
+  "updated": "2026-11-22",
   "words": [
     {
       "id": 1,
@@ -840,6 +840,54 @@
           ],
           "jaMark": [
             "推定される"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "term": "which is normally what you would do",
+      "ipa": "/wɪtʃ ɪz ˈnɔːrməli wʌt juː wʊd ˈduː/",
+      "meaning": "（前の内容を受けて）それは普通ならそうすることだ",
+      "examples": [
+        {
+          "en": "I asked my supervisor before changing the steps, which is normally what you would do.",
+          "ja": "手順を変える前に上司に確認した。普通はそうするよね。",
+          "enMark": [
+            "which is normally what you would do"
+          ],
+          "jaMark": [
+            "普通はそうするよね"
+          ]
+        },
+        {
+          "en": "He didn’t warm up before running, which is normally what you would do.",
+          "ja": "彼は走る前にウォームアップしなかった。普通はするものなのに。",
+          "enMark": [
+            "which is normally what you would do"
+          ],
+          "jaMark": [
+            "普通はするものなのに"
+          ]
+        },
+        {
+          "en": "I checked the reviews before buying the watch, which is normally what you would do.",
+          "ja": "時計を買う前にレビューを確認した。普通そうするでしょ。",
+          "enMark": [
+            "which is normally what you would do"
+          ],
+          "jaMark": [
+            "普通そうするでしょ"
+          ]
+        },
+        {
+          "en": "She called the shop to confirm the reservation, which is normally what you would do.",
+          "ja": "彼女は店に電話して予約を確認した。それが普通のやり方だよね。",
+          "enMark": [
+            "which is normally what you would do"
+          ],
+          "jaMark": [
+            "それが普通のやり方だよね"
           ]
         }
       ]

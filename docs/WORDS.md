@@ -1,9 +1,9 @@
-# KeepGoing 単語一覧（30語）
+# KeepGoing 単語一覧（31語）
 
 **このファイルは自動生成です。直接編集しないでください。**
 元データは `data/words.js`、作り直すには `node tools/export-words.js`。
 
-最終更新: 2026-11-21
+最終更新: 2026-11-22
 
 ## 一覧
 
@@ -39,6 +39,7 @@
 | 28 | estimated to have | `/ˈɛstɪmeɪtɪd tə ˈhæv/` | 〜を持つと推定される（後置修飾） |
 | 29 | estimated to be | `/ˈɛstɪmeɪtɪd tə ˈbi/` | 〜だと推定される（後置修飾） |
 | 30 | estimated to cost | `/ˈɛstɪmeɪtɪd tə ˈkɔːst/` | 〜の費用がかかると推定される（後置修飾） |
+| 31 | which is normally what you would do | `/wɪtʃ ɪz ˈnɔːrməli wʌt juː wʊd ˈduː/` | （前の内容を受けて）それは普通ならそうすることだ |
 
 ## 例文つき
 
@@ -341,3 +342,17 @@
    費用が30億円と推定される新しい橋は、来年開通する。
 2. A trip estimated to cost 100,000 yen is too expensive for me.
    10万円かかると推定される旅行は、私には高すぎる。
+
+### 31. which is normally what you would do
+
+- 発音: `/wɪtʃ ɪz ˈnɔːrməli wʌt juː wʊd ˈduː/`
+- 意味: （前の内容を受けて）それは普通ならそうすることだ
+
+1. I asked my supervisor before changing the steps, which is normally what you would do.
+   手順を変える前に上司に確認した。普通はそうするよね。
+2. He didn’t warm up before running, which is normally what you would do.
+   彼は走る前にウォームアップしなかった。普通はするものなのに。
+3. I checked the reviews before buying the watch, which is normally what you would do.
+   時計を買う前にレビューを確認した。普通そうするでしょ。
+4. She called the shop to confirm the reservation, which is normally what you would do.
+   彼女は店に電話して予約を確認した。それが普通のやり方だよね。

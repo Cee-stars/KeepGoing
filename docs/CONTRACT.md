@@ -11,6 +11,7 @@
 | `css/styles.css` | A：デザイナー |
 | `data/words.js`, `js/app.js` | B：プログラマー（単語帳） |
 | `css/playlists.css`, `js/playlists.js` | B：プログラマー（プレイリスト） |
+| `js/usage.js` | B：プログラマー（利用時間） |
 
 ## 色・形
 
@@ -98,3 +99,12 @@ index.html を書き換えない）。
 ## 動作確認
 
 `node tools/check.js`（リードが用意）と、Playwright でのスクリーンショットで確認する。
+
+## `js/usage.js`（今日の利用時間）
+
+- 画面を開いている間だけ秒数を足し、ヘッダー右の `#usage` に `今日 N分` と出す。
+- 保存は `localStorage` の `keepgoing.usage.v1` に `{ d: "YYYY-MM-DD", s: 秒数 }` の 1 件だけ。
+  日付が今日と違えば 0 から始めるので、日付が変わると自動でリセットされる。
+- 端末のローカル日付を使う（UTC だと日本では朝 9 時に日が変わってしまう）。
+- 裏に回っている間（`visibilitychange`）と、2 分間まったく操作が無いときは数えない。
+- 公開 API … `Usage.seconds()` / `Usage.minutes()` / `Usage.text()` / `Usage.date()` / `Usage.reset()`

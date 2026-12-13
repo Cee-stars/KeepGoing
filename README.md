@@ -112,6 +112,7 @@ node tools/check.js
 | `tools/export-words.js` | 上の 2 つを作り直す |
 | `js/app.js` | 一覧描画・検索・タブ・`window.App` |
 | `js/playlists.js` / `css/playlists.css` | プレイリスト・先頭へ戻る・`window.Playlists` |
+| `js/usage.js` | 今日の利用時間（ヘッダー右のピル）・`window.Usage` |
 | `sw.js` / `manifest.webmanifest` | オフライン対応とホーム画面追加 |
 | `_headers` | Cloudflare Pages 用のキャッシュ設定 |
 | `tools/check.js` | Playwright による統合チェック |

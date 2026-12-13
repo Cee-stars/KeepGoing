@@ -540,3 +540,22 @@ mark.hl {
   font-family: "SF Mono", "Menlo", "Consolas", var(--font-en);
   letter-spacing: 0.01em;
 }
+
+/* -------------------------------------------------------------
+   12. 今日の利用時間（ヘッダー右）
+   ------------------------------------------------------------- */
+.usage {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--muted-2);
+  font-family: var(--font-ja);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.usage[hidden] { display: none; }

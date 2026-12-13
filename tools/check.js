@@ -158,6 +158,30 @@ function checkExports() {
   ok('単語帳のJS APIが公開されている',
      await page.evaluate(() => !!(window.App && typeof window.App.scrollToWord === 'function')));
 
+  // --- 今日の利用時間 --------------------------------------------------------
+  ok('利用時間のJS APIが公開されている',
+     await page.evaluate(() => !!(window.Usage && typeof window.Usage.seconds === 'function')));
+  const usageText = (await page.locator('#usage').textContent() || '').trim();
+  ok('利用時間が「今日 N分」の形で出ている', /^今日 (\d+時間)?\d+分$/.test(usageText), usageText);
+  // reset() は保存も走らせるので、保存形式の確認に使う
+  await page.evaluate(() => window.Usage.reset());
+  ok('利用時間が localStorage に {d,s} で保存されている',
+     await page.evaluate(() => {
+       try { const o = JSON.parse(localStorage.getItem('keepgoing.usage.v1') || 'null');
+             return !!o && typeof o.d === 'string' && typeof o.s === 'number'; }
+       catch (e) { return false; }
+     }));
+  ok('利用時間の日付が今日になっている',
+     await page.evaluate(() => {
+       const d = new Date();
+       const p2 = n => (n < 10 ? '0' : '') + n;
+       return window.Usage.date() === d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+     }), await page.evaluate(() => window.Usage.date()));
+  ok('利用時間のピルが画面からはみ出していない', await page.evaluate(() => {
+       const r = document.getElementById('usage').getBoundingClientRect();
+       return r.width > 0 && r.right <= window.innerWidth + 0.5;
+     }));
+
   await page.screenshot({ path: '/tmp/check-study.png', fullPage: false });
 
   // --- エラー --------------------------------------------------------------

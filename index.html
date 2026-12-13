@@ -6,15 +6,16 @@
 <meta name="theme-color" content="#eef1f7" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>KeepGoing 単語帳</title>
-<link rel="stylesheet" href="css/tokens.css?v=17" />
-<link rel="stylesheet" href="css/styles.css?v=17" />
-<link rel="stylesheet" href="css/playlists.css?v=17" />
+<link rel="stylesheet" href="css/tokens.css?v=18" />
+<link rel="stylesheet" href="css/styles.css?v=18" />
+<link rel="stylesheet" href="css/playlists.css?v=18" />
 <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
 
 <header class="app-bar" id="app-bar">
   <h1 class="app-bar__title">KeepGoing</h1>
+  <span class="usage" id="usage" hidden></span>
 </header>
 
 <main class="app-main">
@@ -100,9 +101,10 @@
   </svg>
 </button>
 
-<script src="data/words.js?v=17"></script>
-<script src="js/app.js?v=17"></script>
-<script src="js/playlists.js?v=17"></script>
+<script src="data/words.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
+<script src="js/playlists.js?v=18"></script>
+<script src="js/usage.js?v=18"></script>
 
 <script>
 /* オフライン対応（http(s) 配信時のみ。file:// では何もしない） */

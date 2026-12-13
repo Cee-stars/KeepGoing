@@ -4,13 +4,13 @@
    取れなかったときだけキャッシュを返す。
    こうしないとデプロイしても古い画面が出続ける。
    ============================================================= */
-const CACHE = 'keepgoing-v17';
+const CACHE = 'keepgoing-v18';
 // index.html と同じ ?v= を付ける。付けないと別URL扱いで二重に持つことになる。
-const V = '?v=17';
+const V = '?v=18';
 const ASSETS = [
   './', './index.html',
   './css/tokens.css' + V, './css/styles.css' + V, './css/playlists.css' + V,
-  './data/words.js' + V, './js/app.js' + V, './js/playlists.js' + V,
+  './data/words.js' + V, './js/app.js' + V, './js/playlists.js' + V, './js/usage.js' + V,
   './manifest.webmanifest',
   './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png'
 ];

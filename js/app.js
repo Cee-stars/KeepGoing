@@ -92,16 +92,24 @@
 
   /* ---------- 描画 ---------------------------------------------------- */
 
-  /* Pattern 行のプレースホルダ（N / V / O / S / C など）を青くする。
-     "I" は代名詞なので対象外。 */
-  var PLACEHOLDER = /\b(?:N|V|O|S|C|Adj|Adv)[0-9]?\b/g;
+  /* ---------- 自動ハイライト ------------------------------------------
+     データにハイライト指定は書かない。ここで機械的に決める。
+     -------------------------------------------------------------------- */
 
-  function buildPattern(text) {
+  /* Pattern の英文：N / V / S / O / C、Adj / Adv、V-ing、
+     それに 期間・場所・金額 のような日本語のプレースホルダ。
+     代名詞の I は対象外。 */
+  var PH_EN = /\bV-(?:ing|ed)\b|\b[Aa]dj\b|\b[Aa]dv\b|\b(?:N|V|O|S|C)[0-9]?\b|[぀-ヿ一-鿿]+/g;
+  /* Pattern の和訳：日本語の中に混ざる S / N / V だけ（日本語自体は塗らない） */
+  var PH_JA = /\b[Aa]dj\b|\b[Aa]dv\b|\b(?:N|V|O|S|C)[0-9]?\b/g;
+
+  function buildByRegex(text, re) {
     var frag = document.createDocumentFragment();
     var src = String(text == null ? '' : text);
     var pos = 0, m;
-    PLACEHOLDER.lastIndex = 0;
-    while ((m = PLACEHOLDER.exec(src)) !== null) {
+    re.lastIndex = 0;
+    while ((m = re.exec(src)) !== null) {
+      if (m[0] === '') { re.lastIndex++; continue; }
       if (m.index > pos) frag.appendChild(document.createTextNode(src.slice(pos, m.index)));
       var mk = document.createElement('mark');
       mk.className = 'hl';
@@ -113,13 +121,41 @@
     return frag;
   }
 
-  function fill(card, role, en, ja, enMarks, isPattern) {
+  /* Example の英文：見出し語と、その語尾が変化した形まで
+     （run → runs、head → heading、kid → kidding） */
+  function buildTerm(text, term) {
+    var t = String(term == null ? '' : term).trim();
+    if (!t) return document.createTextNode(String(text == null ? '' : text));
+    var re;
+    try {
+      re = new RegExp('\\b' + escapeRe(t).replace(/\s+/g, '\\s+') + '\\w*', 'gi');
+    } catch (e) {
+      return document.createTextNode(String(text == null ? '' : text));
+    }
+    return buildByRegex(text, re);
+  }
+
+  /* Example の和訳：意味がそのまま出ていれば塗る。
+     「おつり、小銭」のように複数あるときは読点で分け、
+     「経営する（他動詞）」の品詞表記は外してから探す。 */
+  function meaningMarks(meaning) {
+    var m = String(meaning == null ? '' : meaning).replace(/（[^）]*）/g, '');
+    var parts = m.split(/[、,]/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var w = parts[i].trim();
+      if (w.length >= 2) out.push(w);   // 1 文字は誤爆しやすいので除く
+    }
+    return out;
+  }
+
+  function fillBlock(card, role, en, ja, enNode, jaNode) {
     var box = card.querySelector('[data-role="' + role + '"]');
     if (!box) return;
     var elEn = box.querySelector('.example__en');
     var elJa = box.querySelector('.example__ja');
-    if (elEn) elEn.appendChild(isPattern ? buildPattern(en) : buildHighlighted(en, enMarks));
-    if (elJa) elJa.appendChild(buildHighlighted(ja, isPattern ? [] : [card.__jaMark]));
+    if (elEn) elEn.appendChild(enNode);
+    if (elJa) elJa.appendChild(jaNode);
   }
 
   function buildCard(word, tplCard) {
@@ -142,12 +178,15 @@
     //   Example の英文 … 見出し語がそのまま出ていれば青く
     //   Example の和訳 … 単語の意味がそのまま出ていれば青く
     //   Pattern の英文 … N / V などのプレースホルダを青く
-    card.__jaMark = word.meaning || '';
 
     var ex = word.example || {};
     var pt = word.pattern || {};
-    fill(card, 'example', ex.en, ex.ja, [word.term || ''], false);
-    fill(card, 'pattern', pt.en, pt.ja, null, true);
+    fillBlock(card, 'example', ex.en, ex.ja,
+              buildTerm(ex.en, word.term),
+              buildHighlighted(ex.ja, meaningMarks(word.meaning)));
+    fillBlock(card, 'pattern', pt.en, pt.ja,
+              buildByRegex(pt.en, PH_EN),
+              buildByRegex(pt.ja, PH_JA));
 
     // 検索対象（見出し語・意味・発音記号・例文・パターン）
     var parts = [word.term, word.meaning, word.ipa, ex.en, ex.ja, pt.en, pt.ja];

@@ -92,7 +92,73 @@
 
   /* ---------- 描画 ---------------------------------------------------- */
 
-  function buildCard(word, tplCard, tplExample) {
+  /* ---------- 自動ハイライト ------------------------------------------
+     データにハイライト指定は書かない。ここで機械的に決める。
+     -------------------------------------------------------------------- */
+
+  /* Pattern の英文：N / V / S / O / C、Adj / Adv、V-ing、
+     それに 期間・場所・金額 のような日本語のプレースホルダ。
+     代名詞の I は対象外。 */
+  var PH_EN = /\bV-(?:ing|ed)\b|\b[Aa]dj\b|\b[Aa]dv\b|\b(?:N|V|O|S|C)[0-9]?\b|[぀-ヿ一-鿿]+/g;
+  /* Pattern の和訳：日本語の中に混ざる S / N / V だけ（日本語自体は塗らない） */
+  var PH_JA = /\b[Aa]dj\b|\b[Aa]dv\b|\b(?:N|V|O|S|C)[0-9]?\b/g;
+
+  function buildByRegex(text, re) {
+    var frag = document.createDocumentFragment();
+    var src = String(text == null ? '' : text);
+    var pos = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(src)) !== null) {
+      if (m[0] === '') { re.lastIndex++; continue; }
+      if (m.index > pos) frag.appendChild(document.createTextNode(src.slice(pos, m.index)));
+      var mk = document.createElement('mark');
+      mk.className = 'hl';
+      mk.textContent = m[0];
+      frag.appendChild(mk);
+      pos = m.index + m[0].length;
+    }
+    if (pos < src.length) frag.appendChild(document.createTextNode(src.slice(pos)));
+    return frag;
+  }
+
+  /* Example の英文：見出し語と、その語尾が変化した形まで
+     （run → runs、head → heading、kid → kidding） */
+  function buildTerm(text, term) {
+    var t = String(term == null ? '' : term).trim();
+    if (!t) return document.createTextNode(String(text == null ? '' : text));
+    var re;
+    try {
+      re = new RegExp('\\b' + escapeRe(t).replace(/\s+/g, '\\s+') + '\\w*', 'gi');
+    } catch (e) {
+      return document.createTextNode(String(text == null ? '' : text));
+    }
+    return buildByRegex(text, re);
+  }
+
+  /* Example の和訳：意味がそのまま出ていれば塗る。
+     「おつり、小銭」のように複数あるときは読点で分け、
+     「経営する（他動詞）」の品詞表記は外してから探す。 */
+  function meaningMarks(meaning) {
+    var m = String(meaning == null ? '' : meaning).replace(/（[^）]*）/g, '');
+    var parts = m.split(/[、,]/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var w = parts[i].trim();
+      if (w.length >= 2) out.push(w);   // 1 文字は誤爆しやすいので除く
+    }
+    return out;
+  }
+
+  function fillBlock(card, role, en, ja, enNode, jaNode) {
+    var box = card.querySelector('[data-role="' + role + '"]');
+    if (!box) return;
+    var elEn = box.querySelector('.example__en');
+    var elJa = box.querySelector('.example__ja');
+    if (elEn) elEn.appendChild(enNode);
+    if (elJa) elJa.appendChild(jaNode);
+  }
+
+  function buildCard(word, tplCard) {
     var card = tplCard.content.firstElementChild.cloneNode(true);
     card.setAttribute('data-id', String(word.id));
 
@@ -108,33 +174,29 @@
     var meaning = card.querySelector('.word-meaning');
     if (meaning) meaning.textContent = word.meaning || '';
 
-    var list = card.querySelector('.example-list');
-    var examples = Array.isArray(word.examples) ? word.examples : [];
-    if (list) {
-      for (var i = 0; i < examples.length; i++) {
-        var ex = examples[i] || {};
-        var exEl = tplExample.content.firstElementChild.cloneNode(true);
-        var en = exEl.querySelector('.example__en');
-        var ja = exEl.querySelector('.example__ja');
-        if (en) en.appendChild(buildHighlighted(ex.en, ex.enMark));
-        if (ja) ja.appendChild(buildHighlighted(ex.ja, ex.jaMark));
-        list.appendChild(exEl);
-      }
-    }
+    // ハイライトはデータに書かず自動で当てる。
+    //   Example の英文 … 見出し語がそのまま出ていれば青く
+    //   Example の和訳 … 単語の意味がそのまま出ていれば青く
+    //   Pattern の英文 … N / V などのプレースホルダを青く
 
-    // 検索対象文字列（見出し語・訳・発音記号・例文の英日）
-    var parts = [word.term, word.meaning, word.ipa];
-    for (var j = 0; j < examples.length; j++) {
-      parts.push(examples[j] && examples[j].en, examples[j] && examples[j].ja);
-    }
+    var ex = word.example || {};
+    var pt = word.pattern || {};
+    fillBlock(card, 'example', ex.en, ex.ja,
+              buildTerm(ex.en, word.term),
+              buildHighlighted(ex.ja, meaningMarks(word.meaning)));
+    fillBlock(card, 'pattern', pt.en, pt.ja,
+              buildByRegex(pt.en, PH_EN),
+              buildByRegex(pt.ja, PH_JA));
+
+    // 検索対象（見出し語・意味・発音記号・例文・パターン）
+    var parts = [word.term, word.meaning, word.ipa, ex.en, ex.ja, pt.en, pt.ja];
 
     return { el: card, haystack: norm(parts.join(' \u0001 ')) };
   }
 
   function render() {
     var tplCard = document.getElementById('tpl-word-card');
-    var tplExample = document.getElementById('tpl-example');
-    if (!els.list || !tplCard || !tplExample) return;
+    if (!els.list || !tplCard) return;
 
     // DocumentFragment にまとめて 1 回で挿入する
     var frag = document.createDocumentFragment();
@@ -142,7 +204,7 @@
     for (var i = 0; i < WORDS.length; i++) {
       var w = WORDS[i];
       if (!w || typeof w !== 'object') continue;
-      var built = buildCard(w, tplCard, tplExample);
+      var built = buildCard(w, tplCard);
       frag.appendChild(built.el);
       cardIndex.push({ id: w.id, el: built.el, haystack: built.haystack });
     }
@@ -211,7 +273,7 @@
   function showView(name) {
     var views = document.querySelectorAll('.view');
     var tabs = document.querySelectorAll('.tab[data-view]');
-    var target = name === 'listening' ? 'listening' : 'study';
+    var target = 'study';          // ビューは単語帳だけ
 
     for (var i = 0; i < views.length; i++) {
       var v = views[i];

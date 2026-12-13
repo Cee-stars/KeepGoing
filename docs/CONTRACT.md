@@ -7,10 +7,11 @@
 
 | ファイル | 所有者 |
 |---|---|
-| `index.html`, `css/tokens.css`, `docs/CONTRACT.md`, `manifest.webmanifest` | リード（既に確定済み・変更禁止） |
+| `index.html`, `css/tokens.css`, `docs/CONTRACT.md`, `manifest.webmanifest` | リード |
 | `css/styles.css` | A：デザイナー |
 | `data/words.js`, `js/app.js` | B：プログラマー（単語帳） |
-| `css/listening.css`, `js/listening.js` | C：プログラマー（リスニング） |
+| `css/playlists.css`, `js/playlists.js` | B：プログラマー（プレイリスト） |
+| `js/usage.js` | B：プログラマー（利用時間） |
 
 ## 色・形
 
@@ -18,53 +19,57 @@
 
 ## データ形式 — `data/words.js`
 
+1 件はこの形で書く。
+
+```
+fine  /ˈfaɪn/  罰金
+Example: I got a parking fine.
+Meaning: 駐車違反の罰金を取られた
+Pattern: I got N.
+Meaning: 〜を取られた。
+```
+
+データとしてはこうなる。
+
 ```js
 window.WORDS = [
   {
-    id: 1,                                  // 1 始まりの連番。表示される番号そのもの
-    term: "better off",                     // 見出し語
-    ipa: "/ˈbɛdər ˈɔːf/",                   // 発音記号（IPA、スラッシュ込み）
-    meaning: "（〜の）方がいい",              // 日本語訳
-    examples: [                             // 1〜2 本
-      {
-        en: "You're better off starting from the beginning than trying to find where you went wrong.",
-        ja: "どこで間違ったか探そうとするよりも最初からやった方がいいよ。",
-        enMark: ["better off"],             // en の中でこの文字列を青くハイライト
-        jaMark: ["方がいい"]                 // ja の中でこの文字列を青くハイライト
-      }
-    ]
-  },
-  // ...
+    id: 1,                                   // 1 始まりの連番。表示される番号
+    term: "fine",                            // 見出し語
+    ipa: "/ˈfaɪn/",                          // 発音記号（IPA、第一強勢 ˈ を必ず入れる）
+    meaning: "罰金",                          // 単語の意味
+    example: {
+      en: "I got a parking fine.",           // Example
+      ja: "駐車違反の罰金を取られた"            // その Meaning
+    },
+    pattern: {
+      en: "I got N.",                        // Pattern（N / V / O / S / C を使う）
+      ja: "〜を取られた。"                     // その Meaning
+    }
+  }
 ];
 ```
 
-- 単語は **30 語ちょうど**（`id` は 1〜30）。リスニングの「1〜30」の既定レンジに対応する。
-- `enMark` / `jaMark` は省略可（その場合ハイライトなし）。大文字小文字は無視してマッチさせる。
+- `example` と `pattern` は**どちらも必須**。それぞれ `en` と `ja` を持つ。
+- **ハイライト用のフィールドは書かない。** 表示側が自動で当てる。
+  - Example の英文 … `term` がそのまま出ていれば青く
+  - Example の和訳 … `meaning` がそのまま出ていれば青く
+  - Pattern の英文 … `N` `V` `O` `S` `C` `Adj` `Adv`（末尾に数字可）を青く。`I` は対象外
+- 旧形式の `examples`（配列）は使わない。残っていると `node tools/check.js` が落ちる。
 
-## `js/app.js` が公開する API（listening.js から使う）
+## `js/app.js` が公開する API
 
 ```js
 window.App = {
   words(),                 // => window.WORDS（配列そのもの）
   byId(id),                // => word | undefined
-  scrollToWord(id),        // 単語帳ビューへ切替えてその単語までスクロール＋一瞬ハイライト
-  showView("study"|"listening"),  // ビュー切替（タブの状態も更新する）
+  scrollToWord(id),        // その単語までスクロール＋一瞬ハイライト
+  showView("study"),       // ビュー切替（単語帳のみ）
   onReady(fn)              // DOM 構築後に fn() を呼ぶ
 };
 ```
 
-`App.showView()` は `.view` の `hidden` 属性と `.is-active` クラス、`.tab` の `.is-active` /
-`aria-selected` を切り替える。**タブのクリック処理は app.js が担当**（listening.js は触らない）。
-
-## `js/listening.js` が公開する API
-
-```js
-window.Listening = {
-  playFrom(id),            // その単語から再生開始
-  stop(),
-  isPlaying()
-};
-```
+`App.showView()` は `.view` の `hidden` 属性と `.is-active` クラスを切り替える。
 
 ## マークアップ契約
 
@@ -94,3 +99,12 @@ index.html を書き換えない）。
 ## 動作確認
 
 `node tools/check.js`（リードが用意）と、Playwright でのスクリーンショットで確認する。
+
+## `js/usage.js`（今日の利用時間）
+
+- 画面を開いている間だけ秒数を足し、ヘッダー右の `#usage` に `今日 N分` と出す。
+- 保存は `localStorage` の `keepgoing.usage.v1` に `{ d: "YYYY-MM-DD", s: 秒数 }` の 1 件だけ。
+  日付が今日と違えば 0 から始めるので、日付が変わると自動でリセットされる。
+- 端末のローカル日付を使う（UTC だと日本では朝 9 時に日が変わってしまう）。
+- 裏に回っている間（`visibilitychange`）と、2 分間まったく操作が無いときは数えない。
+- 公開 API … `Usage.seconds()` / `Usage.minutes()` / `Usage.text()` / `Usage.date()` / `Usage.reset()`

@@ -6,26 +6,22 @@
 <meta name="theme-color" content="#eef1f7" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>KeepGoing 単語帳</title>
-<link rel="stylesheet" href="css/tokens.css?v=4" />
-<link rel="stylesheet" href="css/styles.css?v=4" />
-<link rel="stylesheet" href="css/listening.css?v=4" />
-<link rel="stylesheet" href="css/playlists.css?v=4" />
+<link rel="stylesheet" href="css/tokens.css?v=18" />
+<link rel="stylesheet" href="css/styles.css?v=18" />
+<link rel="stylesheet" href="css/playlists.css?v=18" />
 <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
 
 <header class="app-bar" id="app-bar">
   <h1 class="app-bar__title">KeepGoing</h1>
-  <nav class="tabs" role="tablist" aria-label="モード切替">
-    <button class="tab is-active" type="button" role="tab" data-view="study" aria-selected="true">単語帳</button>
-    <button class="tab" type="button" role="tab" data-view="listening" aria-selected="false">リスニング</button>
-  </nav>
+  <span class="usage" id="usage" hidden></span>
 </header>
 
 <main class="app-main">
 
   <!-- ===================== 単語帳ビュー (js/app.js) ===================== -->
-  <section class="view view--study is-active" id="view-study" role="tabpanel">
+  <section class="view view--study is-active" id="view-study">
     <div class="study-toolbar">
       <input type="search" class="study-search" id="study-search"
              placeholder="単語・意味・例文で検索" autocomplete="off" />
@@ -36,15 +32,7 @@
     <p class="study-empty" id="study-empty" hidden>該当する単語がありません</p>
   </section>
 
-  <!-- ===================== リスニングビュー (js/listening.js) ===================== -->
-  <section class="view view--listening" id="view-listening" role="tabpanel" hidden>
-    <div class="lsn" id="lsn-root"></div>
-  </section>
-
 </main>
-
-<!-- ===================== ミニプレイヤー (js/listening.js) ===================== -->
-<div class="mini-player" id="mini-player" hidden></div>
 
 <!-- =========================================================================
      カードのマークアップ契約。app.js はこれを clone して値を流し込む。
@@ -84,17 +72,27 @@
       <span class="example-label__text">example</span>
       <span class="example-label__line" aria-hidden="true"></span>
     </div>
+    <div class="example" data-role="example">
+      <p class="example__en"></p>
+      <p class="example__ja"></p>
+    </div>
 
-    <div class="example-list"></div>
-  </article>
-</template>
+    <div class="example-label example-label--pattern">
+      <span class="example-label__badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="example-label__text">pattern</span>
+      <span class="example-label__line" aria-hidden="true"></span>
+    </div>
+    <div class="example example--pattern" data-role="pattern">
+      <p class="example__en"></p>
+      <p class="example__ja"></p>
+    </div>
+  </template>
 
-<template id="tpl-example">
-  <div class="example">
-    <p class="example__en"></p>
-    <p class="example__ja"></p>
-  </div>
-</template>
 
 <button class="to-top" id="to-top" type="button" aria-label="先頭へ戻る" hidden>
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -103,10 +101,10 @@
   </svg>
 </button>
 
-<script src="data/words.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
-<script src="js/listening.js?v=4"></script>
-<script src="js/playlists.js?v=4"></script>
+<script src="data/words.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
+<script src="js/playlists.js?v=18"></script>
+<script src="js/usage.js?v=18"></script>
 
 <script>
 /* オフライン対応（http(s) 配信時のみ。file:// では何もしない） */

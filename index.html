@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#eef1f7" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>KeepGoing 単語帳</title>
-<link rel="stylesheet" href="css/tokens.css?v=15" />
-<link rel="stylesheet" href="css/styles.css?v=15" />
-<link rel="stylesheet" href="css/playlists.css?v=15" />
+<link rel="stylesheet" href="css/tokens.css?v=16" />
+<link rel="stylesheet" href="css/styles.css?v=16" />
+<link rel="stylesheet" href="css/playlists.css?v=16" />
 <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
@@ -71,17 +71,27 @@
       <span class="example-label__text">example</span>
       <span class="example-label__line" aria-hidden="true"></span>
     </div>
+    <div class="example" data-role="example">
+      <p class="example__en"></p>
+      <p class="example__ja"></p>
+    </div>
 
-    <div class="example-list"></div>
-  </article>
-</template>
+    <div class="example-label example-label--pattern">
+      <span class="example-label__badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="example-label__text">pattern</span>
+      <span class="example-label__line" aria-hidden="true"></span>
+    </div>
+    <div class="example example--pattern" data-role="pattern">
+      <p class="example__en"></p>
+      <p class="example__ja"></p>
+    </div>
+  </template>
 
-<template id="tpl-example">
-  <div class="example">
-    <p class="example__en"></p>
-    <p class="example__ja"></p>
-  </div>
-</template>
 
 <button class="to-top" id="to-top" type="button" aria-label="先頭へ戻る" hidden>
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -90,9 +100,9 @@
   </svg>
 </button>
 
-<script src="data/words.js?v=15"></script>
-<script src="js/app.js?v=15"></script>
-<script src="js/playlists.js?v=15"></script>
+<script src="data/words.js?v=16"></script>
+<script src="js/app.js?v=16"></script>
+<script src="js/playlists.js?v=16"></script>
 
 <script>
 /* オフライン対応（http(s) 配信時のみ。file:// では何もしない） */

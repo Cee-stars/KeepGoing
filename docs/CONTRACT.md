@@ -18,28 +18,43 @@
 
 ## データ形式 — `data/words.js`
 
+1 件はこの形で書く。
+
+```
+fine  /ˈfaɪn/  罰金
+Example: I got a parking fine.
+Meaning: 駐車違反の罰金を取られた
+Pattern: I got N.
+Meaning: 〜を取られた。
+```
+
+データとしてはこうなる。
+
 ```js
 window.WORDS = [
   {
-    id: 1,                                  // 1 始まりの連番。表示される番号そのもの
-    term: "better off",                     // 見出し語
-    ipa: "/ˈbɛdər ˈɔːf/",                   // 発音記号（IPA、スラッシュ込み）
-    meaning: "（〜の）方がいい",              // 日本語訳
-    examples: [                             // ちょうど 2 本
-      {
-        en: "You're better off starting from the beginning than trying to find where you went wrong.",
-        ja: "どこで間違ったか探そうとするよりも最初からやった方がいいよ。",
-        enMark: ["better off"],             // en の中でこの文字列を青くハイライト
-        jaMark: ["方がいい"]                 // ja の中でこの文字列を青くハイライト
-      }
-    ]
-  },
-  // ...
+    id: 1,                                   // 1 始まりの連番。表示される番号
+    term: "fine",                            // 見出し語
+    ipa: "/ˈfaɪn/",                          // 発音記号（IPA、第一強勢 ˈ を必ず入れる）
+    meaning: "罰金",                          // 単語の意味
+    example: {
+      en: "I got a parking fine.",           // Example
+      ja: "駐車違反の罰金を取られた"            // その Meaning
+    },
+    pattern: {
+      en: "I got N.",                        // Pattern（N / V / O / S / C を使う）
+      ja: "〜を取られた。"                     // その Meaning
+    }
+  }
 ];
 ```
 
-- `id` は 1 始まりの連番。欠番を作らない（追加・削除したら振り直す）。
-- `enMark` / `jaMark` は省略可（その場合ハイライトなし）。大文字小文字は無視してマッチさせる。
+- `example` と `pattern` は**どちらも必須**。それぞれ `en` と `ja` を持つ。
+- **ハイライト用のフィールドは書かない。** 表示側が自動で当てる。
+  - Example の英文 … `term` がそのまま出ていれば青く
+  - Example の和訳 … `meaning` がそのまま出ていれば青く
+  - Pattern の英文 … `N` `V` `O` `S` `C` `Adj` `Adv`（末尾に数字可）を青く。`I` は対象外
+- 旧形式の `examples`（配列）は使わない。残っていると `node tools/check.js` が落ちる。
 
 ## `js/app.js` が公開する API
 

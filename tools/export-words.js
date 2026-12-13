@@ -50,23 +50,23 @@ lines.push('');
 lines.push('| # | 単語 | 発音記号 | 意味 |');
 lines.push('|---|---|---|---|');
 WORDS.forEach(w => {
-  lines.push(
-    '| ' + w.id + ' | ' + w.term + ' | `' + w.ipa + '` | ' + w.meaning + ' |'
-  );
+  lines.push('| ' + w.id + ' | ' + w.term + ' | `' + w.ipa + '` | ' + w.meaning + ' |');
 });
 lines.push('');
-lines.push('## 例文つき');
+lines.push('## 例文と文型');
 lines.push('');
 WORDS.forEach(w => {
+  const ex = w.example || {};
+  const pt = w.pattern || {};
   lines.push('### ' + w.id + '. ' + w.term);
   lines.push('');
-  lines.push('- 発音: `' + w.ipa + '`');
-  lines.push('- 意味: ' + w.meaning);
-  lines.push('');
-  (w.examples || []).forEach((e, i) => {
-    lines.push((i + 1) + '. ' + e.en);
-    lines.push('   ' + e.ja);
-  });
+  lines.push('```');
+  lines.push(w.term + '  ' + w.ipa + '  ' + w.meaning);
+  lines.push('Example: ' + (ex.en || ''));
+  lines.push('Meaning: ' + (ex.ja || ''));
+  lines.push('Pattern: ' + (pt.en || ''));
+  lines.push('Meaning: ' + (pt.ja || ''));
+  lines.push('```');
   lines.push('');
 });
 

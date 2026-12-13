@@ -58,29 +58,47 @@ node tools/export-words.js
 
 ## 単語を追加する
 
-`data/words.js` を編集するだけです。
+`data/words.js` に 1 件追加するだけです。
 
 ```js
 {
-  id: 18,                                 // 連番
-  term: "take after",
-  ipa: "/ˈteɪk ˌæftər/",                  // 第一強勢 ˈ を入れる
-  meaning: "〜に似ている",
-  examples: [
-    {
-      en: "She really takes after her mother.",
-      ja: "彼女は本当にお母さん似だ。",
-      enMark: ["takes after"],            // en に実在する文字列（青くハイライト）
-      jaMark: ["似"]                      // ja に実在する文字列
-    }
-  ]
+  id: 2,
+  term: "fare",
+  ipa: "/ˈfɛr/",
+  meaning: "運賃",
+  example: {
+    en: "I paid the train fare.",
+    ja: "電車の運賃を払った"
+  },
+  pattern: {
+    en: "I paid the N.",
+    ja: "〜を払った。"
+  }
 }
 ```
 
-`examples` は **ちょうど 2 本**にしてください（`node tools/check.js` が検査します）。
+カードには次の形で出ます。
 
-`enMark` / `jaMark` は **例文に実際に含まれる文字列**にしてください（活用形が変わる場合はその形）。
-追加したら `node tools/check.js` で検証できます（件数の期待値は適宜変更）。
+```
+fare  /ˈfɛr/  運賃
+Example: I paid the train fare.
+Meaning: 電車の運賃を払った
+Pattern: I paid the N.
+Meaning: 〜を払った。
+```
+
+**青いハイライトは書きません。** 表示側が自動で当てます（見出し語・意味・`N` などの
+プレースホルダ）。
+
+追加したら次の 2 つを実行してください。
+
+```bash
+node tools/export-words.js
+```
+
+```bash
+node tools/check.js
+```
 
 ## 構成
 

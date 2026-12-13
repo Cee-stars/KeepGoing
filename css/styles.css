@@ -527,3 +527,16 @@ mark.hl {
     background-color: var(--blue-weak);
   }
 }
+
+/* -------------------------------------------------------------
+   11. pattern ブロック（example と同じ見た目、ラベルだけ替える）
+   ------------------------------------------------------------- */
+.example-label--pattern {
+  margin-top: 18px;
+}
+
+/* 文型の行は等幅寄りにして「型」であることを示す */
+.example--pattern .example__en {
+  font-family: "SF Mono", "Menlo", "Consolas", var(--font-en);
+  letter-spacing: 0.01em;
+}

@@ -1,7 +1,22 @@
 {
   "name": "KeepGoing 単語帳",
   "source": "https://github.com/Cee-stars/KeepGoing/blob/main/data/words.js",
-  "count": 0,
+  "count": 1,
   "updated": "2026-12-13",
-  "words": []
+  "words": [
+    {
+      "id": 1,
+      "term": "fine",
+      "ipa": "/ˈfaɪn/",
+      "meaning": "罰金",
+      "example": {
+        "en": "I got a parking fine.",
+        "ja": "駐車違反の罰金を取られた"
+      },
+      "pattern": {
+        "en": "I got N.",
+        "ja": "〜を取られた。"
+      }
+    }
+  ]
 }

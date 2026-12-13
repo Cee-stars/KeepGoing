@@ -70,16 +70,16 @@ function checkExports() {
   // --- データ -------------------------------------------------------------
   const data = await page.evaluate(() => {
     const w = window.WORDS || [];
-    const markOk = w.every(x => (x.examples || []).every(ex =>
-      (ex.enMark || []).every(m => ex.en.toLowerCase().includes(String(m).toLowerCase())) &&
-      (ex.jaMark || []).every(m => ex.ja.includes(String(m)))
-    ));
+    // ハイライトは自動なのでデータ側の検査は不要
     return {
       count: w.length,
       idsSequential: w.every((x, i) => x.id === i + 1),
-      hasFields: w.every(x => x.term && x.ipa && x.meaning && Array.isArray(x.examples) && x.examples.length),
-      twoExamples: w.filter(x => !Array.isArray(x.examples) || x.examples.length !== 2).map(x => x.id),
-      markOk,
+      hasFields: w.every(x => x.term && x.ipa && x.meaning),
+      firstTerm: w[0] ? w[0].term : '',
+      missingBlocks: w.filter(x =>
+        !x.example || !x.example.en || !x.example.ja ||
+        !x.pattern || !x.pattern.en || !x.pattern.ja).map(x => x.id),
+      oldShape: w.filter(x => x.examples !== undefined).map(x => x.id),
       first: w[0] ? { term: w[0].term, ipa: w[0].ipa, meaning: w[0].meaning } : null
     };
   });
@@ -91,9 +91,10 @@ function checkExports() {
   else ok('単語データがある', N > 0, `count=${N}`);
   if (!EMPTY) ok(`idが1..${N}の連番`, data.idsSequential);
   if (!EMPTY) ok('必須フィールドが揃っている', data.hasFields);
-  if (!EMPTY) ok('例文がちょうど2本ずつ', data.twoExamples.length === 0,
-     data.twoExamples.length ? '2本でない id: ' + data.twoExamples.join(', ') : '');
-  if (!EMPTY) ok('ハイライト文字列が例文に実在する', data.markOk);
+  if (!EMPTY) ok('Example と Pattern が揃っている', data.missingBlocks.length === 0,
+     data.missingBlocks.length ? '欠けている id: ' + data.missingBlocks.join(', ') : '');
+  if (!EMPTY) ok('旧形式(examples配列)が残っていない', data.oldShape.length === 0,
+     data.oldShape.length ? '旧形式の id: ' + data.oldShape.join(', ') : '');
 
   // --- 描画 ---------------------------------------------------------------
   if (EMPTY) {
@@ -106,7 +107,9 @@ function checkExports() {
      await page.locator('.word-card').count() === N);
   ok('番号バッジに値が入っている', (await page.locator('.word-card').first().locator('.word-no').textContent()).trim() === '1');
   ok('ハイライト<mark>が存在する', await page.locator('.word-card mark').count() > 0);
-  ok('例文が描画されている', await page.locator('.example').count() >= N);
+  ok('example の箱がある', await page.locator('[data-role="example"]').count() === N);
+  ok('pattern の箱がある', await page.locator('[data-role="pattern"]').count() === N);
+  ok('pattern ラベルが出ている', await page.locator('.example-label--pattern').count() === N);
 
   // --- スタイルが当たっているか（デザイナー担当分） -------------------------
   const style = await page.evaluate(() => {
@@ -133,11 +136,17 @@ function checkExports() {
   ok('例文カードに角丸がある', parseFloat(style.exRadius) > 4, style.exRadius);
   ok('markの黄色背景が消えている', /rgba\(0, *0, *0, *0\)|transparent/.test(style.markBg || ''), style.markBg);
 
-  // --- 検索 ---------------------------------------------------------------
-  await page.fill('#study-search', 'daylight');
+  // --- 検索（特定の単語に依存しないよう、1語目の見出し語で引く）-------------
+  await page.fill('#study-search', data.firstTerm);
   await page.waitForTimeout(350);
-  const visibleAfter = await page.locator('.word-card:not([hidden])').count();
-  ok('検索で絞り込める', visibleAfter > 0 && visibleAfter < N, `visible=${visibleAfter}`);
+  const hit = await page.locator('.word-card:not([hidden])').count();
+  ok('検索でヒットする', hit >= 1, `"${data.firstTerm}" → ${hit}件`);
+
+  await page.fill('#study-search', 'zzzzzzqq');
+  await page.waitForTimeout(350);
+  const miss = await page.locator('.word-card:not([hidden])').count();
+  ok('ヒット0件なら「該当なし」が出る',
+     miss === 0 && await page.locator('#study-empty').isVisible(), `visible=${miss}`);
   }  // if (!EMPTY)
   await page.fill('#study-search', '');
   await page.waitForTimeout(350);

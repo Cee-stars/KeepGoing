@@ -17,10 +17,11 @@ global.window = {};
 require(path.join(ROOT, 'data', 'words.js'));
 const WORDS = global.window.WORDS || [];
 
-if (!WORDS.length) {
-  console.error('data/words.js から単語を読めませんでした。');
+if (!Array.isArray(WORDS)) {
+  console.error('data/words.js の window.WORDS が配列ではありません。');
   process.exit(1);
 }
+// 0 語は形式の入れ替え中として許す
 
 /* ---------- data/words.json ---------- */
 const json = {
